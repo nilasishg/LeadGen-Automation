@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lead Generation Automation System – Full Project Report</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Mostly black & white; color only where needed */
+      --bg: #f7f7f7;
+      --bg-alt: #ffffff;
+      --card: #ffffff;
+      --card-soft: #f3f4f6;
+      --border: #d4d4d8;
+      --divider: #e5e7eb;
+
+      --text: #111827;
+      --muted: #6b7280;
+      --muted-soft: #9ca3af;
+
+      /* Accent colors used sparingly */
+      --primary: #1d4ed8;
+      --primary-soft: rgba(29,78,216,0.08);
+      --accent: #16a34a;
+      --accent-soft: rgba(22,163,74,0.08);
+      --danger: #dc2626;
+      --danger-soft: rgba(220,38,38,0.06);
+      --amber: #d97706;
+
+      --shadow-soft: 0 14px 35px rgba(15,23,42,0.08);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0, #f7f7f7 50%, #e5e7eb 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #f9fafb;
+      box-shadow: 0 22px 70px rgba(15,23,42,0.14);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: #111827;
+      color: #e5e7eb;
+      border-right: 1px solid #020617;
+      padding: 26px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #9ca3af;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(209,213,219,0.35);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e5e7eb;
+      margin-top: 8px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(22,163,74,0.26);
+    }
+
+    .sidebar-punchline {
+      font-size: 12px;
+      color: #e5e7eb;
+      line-height: 1.7;
+      margin-top: 10px;
+    }
+
+    .sidebar-punchline strong {
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(55,65,81,0.9);
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .sidebar-footer strong {
+      display: block;
+      font-weight: 500;
+      color: #e5e7eb;
+      margin-bottom: 2px;
+    }
+
+    /* Main */
+    .main {
+      padding: 24px 30px 28px;
+      overflow-y: auto;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+    }
+
+    .tag.primary {
+      border-color: rgba(17,24,39,0.7);
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    .tag.accent {
+      border-color: rgba(22,163,74,0.35);
+      background: var(--accent-soft);
+      color: #166534;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.3fr);
+      gap: 24px;
+      margin-bottom: 26px;
+      align-items: stretch;
+    }
+
+    .hero-main {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 22px 24px 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #111827;
+      border: 1px solid rgba(55,65,81,0.9);
+      font-size: 11px;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-kicker span {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(22,163,74,0.22);
+    }
+
+    .hero-title {
+      font-size: 24px;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #374151;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #111827;
+    }
+
+    .hero-highlight {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: var(--card-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .stat-tag {
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    .hero-footer-note {
+      font-size: 11px;
+      color: var(--muted-soft);
+      border-top: 1px dashed var(--divider);
+      padding-top: 8px;
+      margin-top: 4px;
+    }
+
+    .hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.06);
+    }
+
+    .hero-card h3 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .hero-card p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 3px;
+      font-size: 12px;
+      color: #4b5563;
+    }
+
+    .hero-card ul li::before {
+      content: "•";
+      color: #111827;
+      margin-right: 5px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(17,24,39,0.5);
+      color: #111827;
+      margin-top: 6px;
+    }
+
+    /* Sections */
+    .section-full {
+      margin-bottom: 22px;
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.5fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .section {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title span {
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      align-items: center;
+      justify-content: center;
+      background: #111827;
+      border: 1px solid rgba(17,24,39,0.9);
+      font-size: 11px;
+      color: #f9fafb;
+    }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-soft);
+    }
+
+    .section p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section ul {
+      margin-top: 4px;
+      padding-left: 16px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .section ul li { margin-bottom: 3px; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      margin-bottom: 4px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #4b5563;
+    }
+
+    .pill.primary {
+      border-color: rgba(17,24,39,0.65);
+      background: #111827;
+      color: #f9fafb;
+    }
+
+    .pill.danger {
+      border-color: rgba(220,38,38,0.5);
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    /* Architecture flow */
+    .arch-section {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+      margin-bottom: 22px;
+    }
+
+    .arch-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .arch-sub {
+      font-size: 12px;
+      color: var(--muted-soft);
+      margin-bottom: 10px;
+    }
+
+    .flow-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
+      gap: 26px;
+      align-items: flex-start;
+    }
+
+    .flow-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .flow-item {
+      min-width: 260px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      color: #111827;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 16px rgba(15,23,42,0.06);
+    }
+
+    .flow-item small {
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .flow-icon {
+      font-size: 15px;
+    }
+
+    .flow-arrow {
+      font-size: 13px;
+      color: var(--muted-soft);
+      margin: 6px 0;
+    }
+
+    .flow-green {
+      background: #ecfdf3;
+      border-color: rgba(22,163,74,0.5);
+      color: #166534;
+    }
+
+    .flow-yellow {
+      background: #fffbeb;
+      border-color: rgba(217,119,6,0.5);
+      color: #92400e;
+    }
+
+    .flow-dark {
+      background: #111827;
+      border-color: #020617;
+      color: #f9fafb;
+    }
+
+    .flow-grey {
+      background: #f3f4f6;
+      border-color: var(--border);
+    }
+
+    .flow-router {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .router-lines {
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      width: 120px;
+      transform: translateX(-50%);
+      height: 10px;
+    }
+
+    .router-line {
+      position: absolute;
+      top: 50%;
+      width: 50%;
+      height: 2px;
+      background: var(--muted-soft);
+    }
+
+    .router-line-left { left: -4px; }
+    .router-line-right { right: -4px; }
+
+    .flow-branches {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .branch-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .branch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .branch-arrow {
+      font-size: 15px;
+      color: var(--muted-soft);
+    }
+
+    .flow-apps {
+      min-width: 310px;
+    }
+
+    .merge {
+      position: relative;
+      width: 100%;
+      margin: 8px 0 4px;
+    }
+
+    .merge-line {
+      position: absolute;
+      top: 0;
+      width: 45%;
+      height: 2px;
+      background: var(--muted-soft);
+    }
+
+    .merge-line-left { left: 5%; }
+    .merge-line-right { right: 5%; }
+
+    .merge-arrow {
+      display: block;
+      text-align: center;
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--muted-soft);
+    }
+
+    .flow-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .flow-legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    .flow-legend-dot.pos { background: var(--accent); }
+    .flow-legend-dot.neg { background: var(--danger); }
+
+    /* KPIs */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .kpi {
+      background: var(--card-soft);
+      border-radius: 14px;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted-soft);
+    }
+
+    .kpi-value {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 2px;
+      margin-bottom: 2px;
+      color: #111827;
+    }
+
+    .kpi-note {
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    /* Simple table */
+    .table-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      box-shadow: 0 10px 30px rgba(15,23,42,0.05);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--divider);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted-soft);
+    }
+
+    td {
+      color: #374151;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted-soft);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--divider);
+    }
+
+    .footer span { white-space: nowrap; }
+
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .page { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        border-right: none;
+        border-bottom: 1px solid #020617;
+      }
+      .main { padding: 20px 18px 22px; }
+      .hero { grid-template-columns: 1fr; }
+      .section-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-highlight { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .flow-item,
+      .flow-apps { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Sidebar with your required front content -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-name">LeadGen Automation</div>
+        <div class="brand-sub">Nilasish Goswami · 2026</div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          End‑to‑end project report
+        </div>
+      </div>
+
+      <p class="sidebar-punchline">
+        A next‑generation, AI‑assisted <strong>Lead Generation Automation System</strong> that continuously discovers,
+        qualifies, and routes B2B leads into a unified CRM layer (Google Sheets), reducing manual effort and enabling
+        predictable, scalable outreach for founders and sales teams.
+      </p>
+
+      <div class="sidebar-footer">
+        <strong>Lead Generation Automation System</strong>
+        Python · Flask · Ngrok · Make.com · OpenAI · Google Sheets · Apps Script<br/>
+        Designed and implemented by Nilasish Goswami, Bengaluru.
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <div class="tag-row">
+        <span class="tag primary">Use case: Lead operations automation</span>
+        <span class="tag">Scope: Scraping, AI extraction, routing, deduplication</span>
+        <span class="tag accent">Outcome: URL → clean, ready lead</span>
+      </div>
+
+      <!-- Hero / Overview -->
+      <section class="hero" id="overview">
+        <div class="hero-main">
+          <div class="hero-kicker">
+            <span></span>
+            Comprehensive project overview
+          </div>
+          <h1 class="hero-title">Lead Generation Automation System</h1>
+          <p class="hero-subtitle">
+            This system takes raw prospect URLs from the internet and automatically converts them into structured,
+            de‑duplicated lead records in Google Sheets, ready for CRM upload and outreach.
+          </p>
+
+          <div class="hero-meta">
+            <div class="chip"><span class="chip-dot"></span>Main idea: URL in → lead out</div>
+            <div class="chip">Stack: Flask · Ngrok · Make.com · OpenAI · Google Sheets · Apps Script</div>
+            <div class="chip">Usage: Jobs, B2B and training leads</div>
+          </div>
+
+          <div class="hero-highlight">
+            <article class="stat-card">
+              <div class="stat-label">Automation outcome</div>
+              <div class="stat-value">URL → lead in &lt; 30 s</div>
+              <div class="stat-tag">Scraping · AI · routing</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">Useful leads</div>
+              <div class="stat-value">60–80%</div>
+              <div class="stat-tag">Share of matched leads</div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-label">Duplicate removal</div>
+              <div class="stat-value">&gt; 95%</div>
+              <div class="stat-tag">Email + phone key</div>
+            </article>
+          </div>
+
+          <p class="hero-footer-note">
+            In simple terms, it behaves like a quiet assistant that reads pages, extracts important details, checks if they
+            fit your rules, and maintains a clean lead sheet without manual copy‑paste.
+          </p>
+        </div>
+
+        <aside class="hero-aside">
+          <section class="hero-card">
+            <h3>Problem this solves</h3>
+            <p>
+              Manually generating leads from job boards, company sites, or directories is slow and inconsistent.
+              People copy details into sheets, check relevance, and clean duplicates instead of focusing on follow‑ups.
+            </p>
+            <ul>
+              <li>Unstructured job and company pages</li>
+              <li>Manual copy‑paste into spreadsheets</li>
+              <li>No standard lead qualification rules</li>
+              <li>High duplicate rate in CRM</li>
+            </ul>
+            <div class="hero-badge">
+              Goal: build one repeatable, error‑resistant lead engine.
+            </div>
+          </section>
+
+          <section class="hero-card">
+            <h3>What the system does</h3>
+            <p>
+              It reads each URL, extracts company and contact fields, decides whether it is a usable lead or not,
+              separates good and bad records, and removes duplicates in the background.
+            </p>
+            <ul>
+              <li>Scrape web pages through a Flask API</li>
+              <li>Use OpenAI to convert text into JSON fields</li>
+              <li>Apply rules to accept or reject leads</li>
+              <li>Store only clean, unique leads in Sheets</li>
+            </ul>
+          </section>
+        </aside>
+      </section>
+
+      <!-- System Flow -->
+      <section class="arch-section" id="flow">
+        <div class="arch-title">01 · System flow – from URL to final lead</div>
+        <p class="arch-sub">
+          The whole system can be viewed as one pipeline with a clear split at the end: matched leads (green path) and errors or non‑qualified records (orange path).
+        </p>
+
+        <div class="flow-layout">
+          <!-- Main vertical column -->
+          <div class="flow-main">
+            <div class="flow-item flow-green">
+              <span class="flow-icon">📥</span>
+              <span>Input URLs (Google Sheets)<br><small>URL · source · tags</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-grey">
+              <span class="flow-icon">🧩</span>
+              <span>Trigger in Make.com<br><small>New or existing rows</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-grey">
+              <span class="flow-icon">🔁</span>
+              <span>Iterator<br><small>Process URLs one by one</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-grey">
+              <span class="flow-icon">🧪</span>
+              <span>Flask Scraper API<br><small>Fetch HTML and raw text</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-yellow">
+              <span class="flow-icon">⏱</span>
+              <span>Delay (≈15 s)<br><small>Respect rate limits</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-grey">
+              <span class="flow-icon">🧾</span>
+              <span>Text Parser<br><small>HTML → clean text</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-dark">
+              <span class="flow-icon">🤖</span>
+              <span>OpenAI Extraction<br><small>Text → JSON lead fields</small></span>
+            </div>
+            <div class="flow-arrow">▼</div>
+
+            <div class="flow-item flow-grey flow-router">
+              <span class="flow-icon">🔀</span>
+              <span>Router in Make.com<br><small>Split: matched vs errors</small></span>
+              <div class="router-lines">
+                <span class="router-line router-line-left"></span>
+                <span class="router-line router-line-right"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branches and merge -->
+          <div class="flow-branches">
+            <div class="branch-row">
+              <div class="branch">
+                <span class="branch-arrow">➜</span>
+                <div class="flow-item flow-green">
+                  <span class="flow-icon">✅</span>
+                  <span>Matched Leads Sheet</span>
+                </div>
+              </div>
+
+              <div class="branch">
+                <span class="branch-arrow">➜</span>
+                <div class="flow-item flow-yellow">
+                  <span class="flow-icon">⚠️</span>
+                  <span>Unmatched / Errors Sheet</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="merge">
+              <span class="merge-line merge-line-left"></span>
+              <span class="merge-line merge-line-right"></span>
+              <span class="merge-arrow">▼</span>
+            </div>
+
+            <div class="flow-item flow-green flow-apps">
+              <span class="flow-icon">🧹</span>
+              <span>Apps Script Deduplication<br><small>Keep one unique row per lead</small></span>
+            </div>
+
+            <div class="flow-legend">
+              <span><span class="flow-legend-dot pos"></span>Positive path: usable, qualified leads</span>
+              <span><span class="flow-legend-dot neg"></span>Negative path: errors or non‑qualified records</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Components and technology stack -->
+      <section class="section-grid" id="architecture">
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title"><span>02</span>Core components</div>
+            <div class="section-label">How the system is built</div>
+          </div>
+          <p>
+            The system combines a small custom API with a low‑code automation tool and simple spreadsheets.
+            Each part has a clear job so that you can explain it easily to both technical and non‑technical people.
+          </p>
+          <ul>
+            <li>Flask (Python) – scrapes pages and exposes one /scrape endpoint.</li>
+            <li>Ngrok – publishes the local API as a temporary public HTTPS URL.</li>
+            <li>Make.com – orchestrates triggers, HTTP calls, AI, and routing.</li>
+            <li>OpenAI – converts unstructured text into structured JSON fields.</li>
+            <li>Google Sheets – stores input URLs, matched leads, and errors.</li>
+            <li>Apps Script – silently removes duplicate leads in the background.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title"><span>03</span>Technology table</div>
+            <div class="section-label">Layers at a glance</div>
+          </div>
+          <div class="table-card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Layer</th>
+                    <th>Tool</th>
+                    <th>Role in system</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Web extraction</td>
+                    <td>Flask (Python)</td>
+                    <td>Scrapes HTML and text from each URL and returns it via /scrape.</td>
+                  </tr>
+                  <tr>
+                    <td>Secure exposure</td>
+                    <td>Ngrok</td>
+                    <td>Provides a temporary public HTTPS endpoint for the local Flask service.</td>
+                  </tr>
+                  <tr>
+                    <td>Workflow engine</td>
+                    <td>Make.com</td>
+                    <td>Controls the full scenario, including iteration, delays, AI calls, and sheet writes.</td>
+                  </tr>
+                  <tr>
+                    <td>AI extraction</td>
+                    <td>OpenAI</td>
+                    <td>Transforms raw page text into a strict JSON lead schema.</td>
+                  </tr>
+                  <tr>
+                    <td>Operational storage</td>
+                    <td>Google Sheets</td>
+                    <td>Stores input URLs, good leads, and error records in separate tabs.</td>
+                  </tr>
+                  <tr>
+                    <td>Data quality</td>
+                    <td>Google Apps Script</td>
+                    <td>Removes duplicates using email and phone as a composite key.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Processing steps – simple narrative -->
+      <section class="section-full" id="workflow">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title"><span>04</span>Step‑by‑step processing</div>
+            <div class="section-label">What happens to each URL</div>
+          </div>
+          <p>
+            The easiest way to understand the system is to follow one URL from the time you paste it into the sheet
+            until it becomes a ready‑to‑use lead or an item in the error list.
+          </p>
+          <ul>
+            <li><strong>Step 1 – Paste URLs:</strong> Paste prospect or job URLs into the “Input” sheet with an optional source or tag.</li>
+            <li><strong>Step 2 – Trigger and iterate:</strong> Make.com detects new rows and processes them one by one through an iterator.</li>
+            <li><strong>Step 3 – Scrape:</strong> For each URL, Make.com calls the Flask /scrape endpoint and receives HTML and raw text.</li>
+            <li><strong>Step 4 – Clean text:</strong> HTML is converted into plain, readable text so that the AI model can work with it.</li>
+            <li><strong>Step 5 – AI extraction:</strong> OpenAI receives the cleaned text and returns JSON with fields like name, email, phone, role, company, and an error flag.</li>
+            <li><strong>Step 6 – Routing:</strong> A router checks whether the JSON looks valid and whether the lead matches your simple rules (for example location or role keywords).</li>
+            <li><strong>Step 7 – Sheets write:</strong> Good leads go to the “Matched Leads” sheet, and failures go to an “Unmatched / Errors” sheet with a reason.</li>
+            <li><strong>Step 8 – Deduplication:</strong> Apps Script runs on the matched sheet to keep only one row per email/phone combination.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Data model & quality -->
+      <section class="section-grid" id="data-model">
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title"><span>05</span>Google Sheets data model</div>
+            <div class="section-label">How data is organised</div>
+          </div>
+          <p>
+            The whole system uses one spreadsheet with three main tabs so that anyone can open it and immediately
+            understand where to paste URLs, where to see leads, and where to review problems.
+          </p>
+          <ul>
+            <li><strong>Input URLs:</strong> URL, source, tags, timestamp, status.</li>
+            <li><strong>Matched Leads:</strong> company/contact name, email, phone, role, location, industry, skills, source URL, lead score, timestamps.</li>
+            <li><strong>Unmatched / Errors:</strong> URL, error message, short reason (for example “page closed” or “JSON failed”), timestamp.</li>
+          </ul>
+          <p>
+            This keeps the operating model simple: one place to feed the system, one place to use output, and one place to improve it.
+          </p>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title"><span>06</span>Deduplication and validation</div>
+            <div class="section-label">Keeping the list clean</div>
+          </div>
+          <p>
+            A small Apps Script runs on the Matched Leads sheet to remove duplicate lead entries using email and phone as a combined key.
+            Only one “canonical” row is kept when the same lead appears more than once.
+          </p>
+          <p>
+            Validation happens in two stages: first, the system checks whether the page could be scraped and parsed,
+            and second, it checks whether the lead fits your simple business rules such as geography or role keywords.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Trigger: on edit or on change</span>
+            <span class="pill">Key: Email + Phone</span>
+            <span class="pill">Effect: &gt; 95% duplicate removal</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- Operations -->
+      <section class="section-grid" id="operations">
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title"><span>07</span>Daily usage – how to run it</div>
+            <div class="section-label">Simple runbook</div>
+          </div>
+          <p>
+            In daily practice, the system is operated in three simple blocks: start, run during the day, and close.
+          </p>
+          <ul>
+            <li><strong>Start of day:</strong> Start the Flask app locally, open Ngrok to create a new HTTPS URL, and update this URL in Make.com if needed.</li>
+            <li><strong>During the day:</strong> Paste new URLs into the Input sheet, run or schedule the Make.com scenario, and watch the Matched and Unmatched sheets.</li>
+            <li><strong>End of day:</strong> Export the Matched Leads sheet to CSV or sync it into your CRM, then quickly review errors to see which sources or prompts need improvement.</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <div class="section-header">
+            <div class="section-title"><span>08</span>Error handling and resilience</div>
+            <div class="section-label">What happens when it fails</div>
+          </div>
+          <p>
+            When something goes wrong, the record is not lost. It simply moves into the Unmatched / Errors sheet, and logs are visible inside Make.com for deeper debugging if required.
+          </p>
+          <ul>
+            <li>Connection timeouts or Ngrok expiry – restart Flask/Ngrok and update the endpoint.</li>
+            <li>404 or closed job pages – safely captured as expected Unmatched records.</li>
+            <li>JSON parse errors – usually fixed by adjusting the extraction prompt.</li>
+            <li>Rate limits – controlled by increasing the delay between requests.</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill danger">Timeout → restart Flask/Ngrok</span>
+            <span class="pill danger">404 / closed job → Unmatched</span>
+            <span class="pill danger">JSON error → tweak prompt</span>
+            <span class="pill danger">Rate limit → increase delay</span>
+          </div>
+        </section>
+      </section>
+
+      <!-- Metrics & ROI -->
+      <section class="section-full" id="metrics">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title"><span>09</span>Metrics, KPIs, and ROI</div>
+            <div class="section-label">Turning it into a business case</div>
+          </div>
+          <p>
+            These metrics show how the system performs and help you talk about it as an operations and business improvement project, not just a script.
+          </p>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Leads per day</div>
+              <div class="kpi-value">50–200</div>
+              <div class="kpi-note">Controlled by schedules and input volume</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Matched lead rate</div>
+              <div class="kpi-value">60–80%</div>
+              <div class="kpi-note">Good leads vs total URLs</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Processing time</div>
+              <div class="kpi-value">&lt; 30 s</div>
+              <div class="kpi-note">Per URL, end‑to‑end</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Cost per lead</div>
+              <div class="kpi-value">&lt; ₹45</div>
+              <div class="kpi-note">Ngrok + OpenAI + Make.com</div>
+            </div>
+          </div>
+
+          <p style="margin-top:8px;">
+            For example, at 3,000 leads per month, a 3% close rate, and an average deal value of ₹10,000,
+            the system can support roughly 90 deals and ₹9,00,000 in revenue while platform costs stay around a few thousand rupees per month.
+          </p>
+        </div>
+      </section>
+
+      <!-- Roadmap -->
+      <section class="section-full" id="roadmap">
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title"><span>10</span>Roadmap and future upgrades</div>
+            <div class="section-label">From current build to product</div>
+          </div>
+          <p>
+            The current version already replaces manual work, but the same architecture can be extended into a more permanent platform.
+          </p>
+          <ul>
+            <li>Host the Flask scraper on a VPS or serverless platform with a fixed domain (no Ngrok).</li>
+            <li>Add direct CRM integrations for HubSpot, Pipedrive, Zoho, or others.</li>
+            <li>Introduce AI‑based lead scoring and simple intent signals.</li>
+            <li>Build monitoring dashboards for error rate, match rate, and source performance.</li>
+            <li>Extend to more sources such as LinkedIn, job boards, and local directories.</li>
+          </ul>
+
+          <div class="footer">
+            <span>Prepared by: Nilasish Goswami</span>
+            <span>Location: Bengaluru</span>
+            <span>Year: 2026</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
